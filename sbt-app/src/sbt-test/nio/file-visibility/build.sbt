@@ -9,15 +9,11 @@ lazy val example = project
     exampleTask := Def
       .sequential(
         Def.taskDyn {
-          val conv = fileConverter.value
-          Def.declareOutput(conv.toVirtualFile(outputFile.value.toPath))
           (Compile / runMain).toTask(s" example.ExampleApp ${outputFile.value}")
         },
         Def.task {
-          import scala.sys.process.*
-          val parent = outputFile.value.getParent
-          val result = s"ls ${parent}".!!
-          streams.value.log.info(s"Directory contains: $result")
+          val time = System.currentTimeMillis()
+          streams.value.log.info(s"Checking file at: ${System.currentTimeMillis}.")
           // check the file exists
           if (!outputFile.value.exists) {
             throw new Error(s"Doesn't exist! ${outputFile.value}")
